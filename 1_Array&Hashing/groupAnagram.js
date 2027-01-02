@@ -40,3 +40,28 @@ function groupAnagrams(str) {
 console.log(groupAnagrams(["eat", "tea", "tan", "ate", "nat", "bat"]));
 console.log(groupAnagrams([""]));
 console.log(groupAnagrams(["a"]));
+
+// *********************** One more optimize solution *********************
+
+function groupAnagramsBasedASCII(str) {
+    let mapObj = new Map();
+    for (let strVal of str) {
+        let totalNumOfChar = 0;
+        for (let val of strVal) {
+            // converting string char to number and adding those and making a key so that...
+            // check whether it is availabe or not
+            totalNumOfChar += String(val).charCodeAt(0) - 96;
+        }
+
+        if (mapObj.has(totalNumOfChar)) {
+            mapObj.get(totalNumOfChar).push(strVal);
+        } else {
+            mapObj.set(totalNumOfChar, [strVal]);
+        }
+    }
+    return Array.from(mapObj.values());
+}
+
+console.log("ASCII Method=>", groupAnagramsBasedASCII(["eat", "tea", "tan", "ate", "nat", "bat"]));
+console.log("ASCII Method=>", groupAnagramsBasedASCII([""]));
+console.log("ASCII Method=>", groupAnagramsBasedASCII(["a"]));
